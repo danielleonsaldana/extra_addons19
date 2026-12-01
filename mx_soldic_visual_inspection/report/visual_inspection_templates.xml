@@ -22,7 +22,7 @@
             .vt-label { font-weight: bold; text-align: left; }
             .vt-row td { height: 16px; }
             .vt-row-tall td { height: 34px; }
-            .vt-res td { height: 27px; border: 1px solid #000; text-align: center; font-size: 9px; }
+            .vt-res td { height: 23px; border: 1px solid #000; text-align: center; font-size: 9px; }
             .vt-res-head td { border: 1px solid #000; text-align: center; font-weight: bold; height: 18px; }
             .vt-title { font-size: 11px; font-weight: bold; text-align: center; white-space: pre-line; }
             .vt-addr { font-size: 9.5px; font-weight: bold; text-align: center; }
@@ -36,7 +36,7 @@
             .vt-sign-line { border-bottom: 1px solid #000; text-align: center; }
             .vt-sign-img { max-height: 34px; max-width: 100%; }
             .vt-legend td { font-size: 7px; text-align: left; border-top: 1px solid #000; padding: 3px; white-space: pre-line; }
-            .vt-sketch-box { height: 500px; text-align: center; vertical-align: middle; border: 1px solid #000; }
+            .vt-sketch-box { height: 470px; text-align: center; vertical-align: middle; border: 1px solid #000; }
             .vt-sketch-img { max-height: 490px; max-width: 100%; }
             .vt-dash { color: #000; }
         </style>
@@ -125,7 +125,7 @@
         </tr>
         <tr class="vt-row">
             <td colspan="2" class="vt-label vt-bb">Dimensiones (mm):</td>
-            <td colspan="2" class="vt-c vt-bb" t-out="o.vt_piece_dimensions or o._vt_fmt_number(o.vt_total_length)"/>
+            <td colspan="2" class="vt-c vt-bb" t-out="o.vt_piece_dimensions or o._vt_fmt_number(page.get('subtotal', o.vt_total_length))"/>
             <td colspan="2" class="vt-label vt-bb">Tipo de Material:</td>
             <td colspan="3" class="vt-c vt-bb" t-out="o.vt_material_type or ''"/>
         </tr>
@@ -227,6 +227,12 @@
         <tr class="vt-legend">
             <td colspan="9" t-out="(o.company_id or env.company).vt_legend or ''"/>
         </tr>
+        <tr t-if="(o.company_id or env.company).vt_confidential_note">
+            <td colspan="7" class="vt-c vt-bold" style="font-size: 6.5px; white-space: pre-line; padding: 2px;"
+                t-out="(o.company_id or env.company).vt_confidential_note"/>
+            <td colspan="2" class="vt-r" style="font-size: 6px; vertical-align: bottom;"
+                t-out="(o.company_id or env.company).vt_footer_code or ''"/>
+        </tr>
     </template>
 
     <!-- ============================================================
@@ -259,23 +265,33 @@
                                 <td t-out="line.joint"/>
                                 <td>
                                     <t t-out="line.description or ''"/>
-                                    <t t-if="line.welder"><br/><span style="font-size: 7.5px;">Soldador: <t t-out="line.welder"/></span></t>
                                 </td>
                                 <td colspan="2" t-out="line.indication or '-----'"/>
                                 <td colspan="2" t-out="o._vt_fmt_number(line.dimension)"/>
                                 <td colspan="3" t-out="dict(line._fields['result'].selection).get(line.result, '')"/>
                             </tr>
-                            <tr t-foreach="range(page['blank_rows'])" t-as="blank" class="vt-res">
-                                <td/><td/><td colspan="2"/><td colspan="2"/><td colspan="3"/>
+                            <!-- Renglones sin usar: se cancelan con una diagonal, como en el formato -->
+                            <tr t-if="page['blank_rows']">
+                                <td colspan="9" style="padding: 0;">
+                                    <div style="position: relative;">
+                                        <table class="vt-sheet" style="border: none;">
+                                            <colgroup>
+                                                <col style="width: 13%"/><col style="width: 16%"/><col style="width: 8%"/>
+                                                <col style="width: 15%"/><col style="width: 7%"/><col style="width: 7%"/>
+                                                <col style="width: 12%"/><col style="width: 11%"/><col style="width: 11%"/>
+                                            </colgroup>
+                                            <tr t-foreach="range(page['blank_rows'])" t-as="blank" class="vt-res">
+                                                <td/><td/><td colspan="2"/><td colspan="2"/><td colspan="3"/>
+                                            </tr>
+                                        </table>
+                                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxsaW5lIHgxPSIwIiB5MT0iMCIgeDI9IjEwMDAiIHkyPSIxMDAwIiBzdHJva2U9IiMxRjM4NjQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iMTQsOCIvPjwvc3ZnPg=="
+                                             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"/>
+                                    </div>
+                                </td>
                             </tr>
                             <tr class="vt-res">
-                                <td colspan="4" class="vt-r vt-bold">
-                                    <t t-if="page['is_last_results']">Total de Longitud Inspeccionada:</t>
-                                    <t t-else="">Continúa en la siguiente hoja</t>
-                                </td>
-                                <td colspan="2" class="vt-bold">
-                                    <t t-if="page['is_last_results']" t-out="o._vt_fmt_number(o.vt_total_length)"/>
-                                </td>
+                                <td colspan="4" class="vt-r vt-bold">Total de Longitud Inspeccionada:</td>
+                                <td colspan="2" class="vt-bold" t-out="o._vt_fmt_number(page['subtotal'])"/>
                                 <td colspan="3">----</td>
                             </tr>
                         </t>
@@ -290,9 +306,9 @@
                                 </tr>
                                 <tr>
                                     <td colspan="9" class="vt-sketch-box"
-                                        t-attf-style="height: #{500 if n_img == 1 else 232}px;">
+                                        t-attf-style="height: #{470 if n_img == 1 else 218}px;">
                                         <img t-att-src="image_data_uri(sk['data'])" class="vt-sketch-img"
-                                             t-attf-style="max-height: #{490 if n_img == 1 else 222}px;"/>
+                                             t-attf-style="max-height: #{460 if n_img == 1 else 208}px;"/>
                                     </td>
                                 </tr>
                             </t>

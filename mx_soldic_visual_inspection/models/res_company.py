@@ -51,3 +51,9 @@ class ResCompany(models.Model):
         self.ensure_one()
         return (self.vt_company_code or self.company_registry or "").strip().upper()
     vt_legend = fields.Text(string="Leyendas al pie", default=DEFAULT_LEGEND)
+    vt_confidential_note = fields.Text(
+        string="Leyenda de confidencialidad",
+        default="“ESTE DOCUMENTO ES CONFIDENCIAL Y ES PROPIEDAD DE JT SERVICIOS.\n"
+                "QUEDA PROHIBIDA LA REPRODUCCIÓN PARCIAL O TOTAL SIN AUTORIZACIÓN DE JT SERVICIOS”",
+    )
+    vt_footer_code = fields.Char(string="Código al pie", default="JT-P01-F03 E.03")

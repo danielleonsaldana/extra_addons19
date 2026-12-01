@@ -422,7 +422,7 @@ class ProjectTask(models.Model):
         return value.strftime("%d/%m/%Y") if value else ""
 
     def _vt_fmt_number(self, value):
-        return "{:,.2f}".format(value or 0.0)
+        return "{:.2f}".format(value or 0.0)
 
     def _vt_report_pages(self):
         """Divide los resultados en páginas de ROWS_PER_PAGE filas (rellenando con filas
@@ -437,8 +437,10 @@ class ProjectTask(models.Model):
                 "lines": chunk,
                 "blank_rows": ROWS_PER_PAGE - len(chunk),
                 "is_last_results": idx == len(chunks) - 1,
+                "subtotal": sum(line.dimension for line in chunk),
             })
-        sketches = [{"name": img.name, "data": img._vt_report_image()} for img in self.vt_image_ids]
+        sketches = [{"name": img.name, "data": img._vt_report_image()}
+                    for img in self.vt_image_ids.filtered("include_in_report")]
         if self.vt_sketch_image:
             sketches.append({"name": "", "data": self.vt_sketch_image})
         for i in range(0, len(sketches), IMAGES_PER_SKETCH_PAGE):

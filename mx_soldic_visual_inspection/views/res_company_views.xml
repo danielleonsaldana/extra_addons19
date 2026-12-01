@@ -27,6 +27,10 @@
                     <group string="Leyendas al pie">
                         <field name="vt_legend" nolabel="1" colspan="2"/>
                     </group>
+                    <group string="Pie de página">
+                        <field name="vt_confidential_note"/>
+                        <field name="vt_footer_code"/>
+                    </group>
                 </page>
             </xpath>
         </field>
