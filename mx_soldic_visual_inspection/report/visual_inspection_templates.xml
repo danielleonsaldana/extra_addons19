@@ -125,13 +125,13 @@
         </tr>
         <tr class="vt-row">
             <td colspan="2" class="vt-label vt-bb">Dimensiones (mm):</td>
-            <td colspan="2" class="vt-c vt-bb" t-out="o.vt_piece_dimensions or o._vt_fmt_number(page.get('subtotal', o.vt_total_length))"/>
+            <td colspan="2" class="vt-c vt-bb" t-out="o._vt_fmt_number(page.get('subtotal', o.vt_total_length))"/>
             <td colspan="2" class="vt-label vt-bb">Tipo de Material:</td>
             <td colspan="3" class="vt-c vt-bb" t-out="o.vt_material_type or ''"/>
         </tr>
         <tr class="vt-row-tall">
             <td colspan="2" class="vt-label vt-bb">Marca:</td>
-            <td colspan="2" class="vt-c vt-bb" t-out="o.vt_piece_mark or o.vt_piece_identification or ''"/>
+            <td colspan="2" class="vt-c vt-bb" t-out="o.vt_piece_identification or ''"/>
             <td colspan="2" class="vt-label vt-bb">Acabado superficial:</td>
             <td colspan="3" class="vt-c vt-bb" t-out="o.vt_surface_finish or ''"/>
         </tr>

@@ -9,7 +9,7 @@
                 <group>
                     <field name="quantity" class="fs-3"/>
                     <field name="next_joint" readonly="1"/>
-                    <field name="description" placeholder="Opcional: se pone igual en todas"/>
+                    <field name="description"/>
                     <field name="dimension"/>
                     <field name="indication"/>
                 </group>
@@ -28,8 +28,7 @@
             <form string="Llenar varias juntas">
                 <field name="task_id" invisible="1"/>
                 <group>
-                    <field name="line_ids" widget="many2many_tags" options="{'no_create': True}"
-                           placeholder="J1, J4, J7..."/>
+                    <field name="line_ids" widget="many2many_tags" options="{'no_create': True}"/>
                 </group>
                 <p class="text-muted">Solo se copian los datos que captures; lo vacío no se modifica.</p>
                 <group>

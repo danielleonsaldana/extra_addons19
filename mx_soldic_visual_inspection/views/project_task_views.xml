@@ -26,13 +26,12 @@
 
                     <group string="Datos del informe" name="vt_report">
                         <group>
-                            <field name="vt_plan_number" placeholder="ECM-T-25"/>
+                            <field name="vt_plan_number"/>
                             <field name="vt_is_repair" widget="boolean_toggle"/>
                             <field name="vt_issue_date"/>
                         </group>
                         <group>
-                            <field name="vt_report_number" class="fw-bold fs-5"
-                                   placeholder="Se genera al capturar el No. de plano"/>
+                            <field name="vt_report_number" class="fw-bold fs-5"/>
                             <field name="vt_sequence_number" invisible="not vt_sequence_number"/>
                         </group>
                     </group>
@@ -44,25 +43,23 @@
                             <field name="vt_client_address"/>
                         </group>
                         <group>
-                            <field name="vt_client_contact" placeholder="------"/>
-                            <field name="vt_client_phone" placeholder="------"/>
+                            <field name="vt_client_contact"/>
+                            <field name="vt_client_phone"/>
                         </group>
                     </group>
                     <group>
-                        <field name="vt_work_location" placeholder="Obra o ubicación de servicio..."/>
+                        <field name="vt_work_location"/>
                     </group>
 
                     <group string="Datos de la pieza" name="vt_piece">
                         <group>
-                            <field name="vt_piece_identification" placeholder="ECM-T-1 PIEZA 5"/>
-                            <field name="vt_piece_dimensions" placeholder="Total de longitud inspeccionada"/>
-                            <field name="vt_piece_mark" placeholder="Igual a la identificación"/>
+                            <field name="vt_piece_identification"/>
                             <field name="vt_welding_process"/>
                         </group>
                         <group>
-                            <field name="vt_material_type" placeholder="A572 GR 50, A500 GR C"/>
+                            <field name="vt_material_type"/>
                             <field name="vt_surface_finish"/>
-                            <field name="vt_joint_type" placeholder="JUNTA DE PENETRACION PARCIAL"/>
+                            <field name="vt_joint_type"/>
                         </group>
                     </group>
 
@@ -81,10 +78,10 @@
 
                     <group string="Equipo de medición utilizado" name="vt_equipment">
                         <group>
-                            <field name="vt_equipment_serial" string="Serie" placeholder="LDC-VER-001"/>
+                            <field name="vt_equipment_serial" string="Serie"/>
                         </group>
                         <group>
-                            <field name="vt_equipment_model" string="Modelo" placeholder="STAINLESS HARDENED"/>
+                            <field name="vt_equipment_model" string="Modelo"/>
                         </group>
                     </group>
 
@@ -126,7 +123,7 @@
                         </list>
                         <form string="Plano">
                             <group>
-                                <field name="name" placeholder="Vista superior, Vista lateral..."/>
+                                <field name="name"/>
                                 <field name="include_in_report" widget="boolean_toggle"/>
                                 <field name="sequence" invisible="1"/>
                             </group>
@@ -157,7 +154,7 @@
                         <span class="badge text-bg-secondary fs-6">Longitud total: <field name="vt_total_length" class="d-inline"/> mm</span>
                     </div>
                     <group>
-                        <field name="vt_results_title" placeholder="COLUMNA ECM-T-1 PIEZA 5 (vacío = identificación)"/>
+                        <field name="vt_results_title"/>
                     </group>
                     <field name="vt_line_ids" nolabel="1" mode="list,kanban">
                         <list editable="bottom" decoration-danger="result == 'rejected'">
@@ -190,7 +187,7 @@
                         </kanban>
                         <form string="Junta">
                             <div class="oe_title">
-                                <h1><field name="joint" placeholder="J1"/></h1>
+                                <h1><field name="joint"/></h1>
                             </div>
                             <group>
                                 <field name="result" widget="selection_badge" class="o_vt_result"/>
@@ -219,7 +216,7 @@
                                     <label for="vt_technician_name" string="Nombre del técnico"/>
                                     <field name="vt_technician_name"/>
                                     <label for="vt_technician_date" string="Fecha"/>
-                                    <field name="vt_technician_date" placeholder="Vacío = fecha de emisión"/>
+                                    <field name="vt_technician_date"/>
                                     <label for="vt_technician_signature" string="Firma"/>
                                     <field name="vt_technician_signature" widget="signature"
                                            options="{'full_name': 'vt_technician_name', 'size': [0, 90]}"/>
@@ -233,7 +230,7 @@
                                     <label for="vt_signatory_name" string="Nombre del signatario"/>
                                     <field name="vt_signatory_name"/>
                                     <label for="vt_signatory_date" string="Fecha"/>
-                                    <field name="vt_signatory_date" placeholder="Vacío = fecha de emisión"/>
+                                    <field name="vt_signatory_date"/>
                                     <label for="vt_signatory_signature" string="Firma"/>
                                     <field name="vt_signatory_signature" widget="signature"
                                            options="{'full_name': 'vt_signatory_name', 'size': [0, 90]}"/>
@@ -247,7 +244,7 @@
                                     <label for="vt_customer_sign_name" string="Nombre"/>
                                     <field name="vt_customer_sign_name"/>
                                     <label for="vt_customer_date" string="Fecha"/>
-                                    <field name="vt_customer_date" placeholder="Vacío = fecha de emisión"/>
+                                    <field name="vt_customer_date"/>
                                     <label for="vt_customer_signature" string="Firma"/>
                                     <field name="vt_customer_signature" widget="signature"
                                            options="{'full_name': 'vt_customer_sign_name', 'size': [0, 90]}"/>
