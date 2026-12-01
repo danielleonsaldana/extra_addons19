@@ -6,7 +6,8 @@
          ============================================================ -->
     <template id="report_visual_inspection_styles">
         <style>
-            .vt-page { font-family: Arial, Helvetica, sans-serif; color: #000; font-size: 9.5px; }
+            .vt-page { font-family: Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif; color: #000; font-size: 9.5px; zoom: 0.82; }
+            .vt-page * { font-family: Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif; }
             .vt-break { page-break-after: always; }
             .vt-sheet { width: 100%; border-collapse: collapse; table-layout: fixed; border: 2px solid #000; }
             .vt-sheet td { padding: 1px 3px; vertical-align: middle; line-height: 1.15; overflow: hidden; word-wrap: break-word; }
@@ -19,7 +20,7 @@
             .vt-bold { font-weight: bold; }
             .vt-bar td { background-color: #1F3864; color: #fff; font-weight: bold; text-align: center;
                          font-size: 10.5px; border: 1px solid #000; padding: 2px; }
-            .vt-label { font-weight: bold; text-align: left; }
+            .vt-label { font-weight: bold; text-align: left; white-space: nowrap; }
             .vt-row td { height: 16px; }
             .vt-row-tall td { height: 34px; }
             .vt-res td { height: 23px; border: 1px solid #000; text-align: center; font-size: 9px; }
@@ -27,12 +28,12 @@
             .vt-title { font-size: 11px; font-weight: bold; text-align: center; white-space: pre-line; }
             .vt-addr { font-size: 9.5px; font-weight: bold; text-align: center; }
             .vt-addr a, .vt-addr span.vt-mail { color: #0000FF; text-decoration: underline; }
-            .vt-head-small { font-size: 9px; text-align: center; border: 1px solid #000; }
+            .vt-head-small { font-size: 7.5px; text-align: center; border: 1px solid #000; white-space: nowrap; }
             .vt-logo { max-height: 78px; max-width: 100%; }
             .vt-acc-logo { max-height: 52px; max-width: 100%; }
             .vt-obs-label { background-color: #1F3864; color: #fff; font-weight: bold; }
             .vt-sign-head td { font-weight: bold; text-align: center; height: 20px; }
-            .vt-sign td { height: 16px; }
+            .vt-sign td { height: 16px; white-space: nowrap; }
             .vt-sign-line { border-bottom: 1px solid #000; text-align: center; }
             .vt-sign-img { max-height: 34px; max-width: 100%; }
             .vt-legend td { font-size: 7px; text-align: left; border-top: 1px solid #000; padding: 3px; white-space: pre-line; }
@@ -76,7 +77,7 @@
         </tr>
         <tr>
             <td colspan="5" class="vt-b vt-addr" style="height: 28px;">
-                <t t-out="company.vt_header_address"/><br/>
+                <span t-att-style="o._vt_fs(company.vt_header_address, 49, bold=True)" t-out="company.vt_header_address"/><br/>
                 <t t-if="company.vt_header_contact">Contacto: <span class="vt-mail" t-out="company.vt_header_contact"/></t>
             </td>
             <td class="vt-head-small"><b>FECHA DE EMISIÓN:</b><br/><t t-out="company.vt_format_date"/></td>
@@ -87,7 +88,7 @@
         <tr class="vt-bar"><td colspan="9">DATOS DEL INFORME</td></tr>
         <tr class="vt-row">
             <td colspan="2" class="vt-label vt-bb">Informe No.</td>
-            <td colspan="7" class="vt-c vt-bb" t-out="o.vt_report_number or ''"/>
+            <td colspan="7" class="vt-c vt-bb" t-out="o.vt_report_number or ''" t-att-style="o._vt_fs(o.vt_report_number, 71)"/>
         </tr>
         <tr class="vt-row">
             <td colspan="2" class="vt-label">Fecha de Emisión:</td>
@@ -98,76 +99,76 @@
         <tr class="vt-bar"><td colspan="9">DATOS DEL CLIENTE</td></tr>
         <tr class="vt-row">
             <td colspan="2" class="vt-label vt-bb">Nombre o Razón Social:</td>
-            <td colspan="7" class="vt-c vt-bb" t-out="o.vt_client_name or '------'"/>
+            <td colspan="7" class="vt-c vt-bb" t-out="o.vt_client_name or '------'" t-att-style="o._vt_fs(o.vt_client_name, 71)"/>
         </tr>
         <tr class="vt-row">
             <td colspan="2" class="vt-label vt-bb">Dirección:</td>
-            <td colspan="7" class="vt-c vt-bb" t-out="o.vt_client_address or '------'"/>
+            <td colspan="7" class="vt-c vt-bb" t-out="o.vt_client_address or '------'" t-att-style="o._vt_fs(o.vt_client_address, 71)"/>
         </tr>
         <tr class="vt-row">
             <td colspan="2" class="vt-label vt-bb">Persona de Contacto:</td>
-            <td colspan="7" class="vt-c vt-bb" t-out="o.vt_client_contact or '------'"/>
+            <td colspan="7" class="vt-c vt-bb" t-out="o.vt_client_contact or '------'" t-att-style="o._vt_fs(o.vt_client_contact, 71)"/>
         </tr>
         <tr class="vt-row">
             <td colspan="2" class="vt-label vt-bb">Teléfono:</td>
-            <td colspan="7" class="vt-c vt-bb" t-out="o.vt_client_phone or '------'"/>
+            <td colspan="7" class="vt-c vt-bb" t-out="o.vt_client_phone or '------'" t-att-style="o._vt_fs(o.vt_client_phone, 71)"/>
         </tr>
         <tr class="vt-row-tall">
             <td colspan="2" class="vt-label">Obra o Ubicación de servicio:</td>
-            <td colspan="7" class="vt-c" t-out="o.vt_work_location or '------'"/>
+            <td colspan="7" class="vt-c" t-out="o.vt_work_location or '------'" t-att-style="o._vt_fs(o.vt_work_location, 71, lines=2)"/>
         </tr>
 
         <!-- Datos de la pieza -->
         <tr class="vt-bar"><td colspan="9">DATOS DE LA PIEZA</td></tr>
         <tr class="vt-row">
             <td colspan="2" class="vt-label vt-bb">Identificación:</td>
-            <td colspan="7" class="vt-c vt-bb" t-out="o.vt_piece_identification or ''"/>
+            <td colspan="7" class="vt-c vt-bb" t-out="o.vt_piece_identification or ''" t-att-style="o._vt_fs(o.vt_piece_identification, 71)"/>
         </tr>
         <tr class="vt-row">
             <td colspan="2" class="vt-label vt-bb">Dimensiones (mm):</td>
             <td colspan="2" class="vt-c vt-bb" t-out="o._vt_fmt_number(page.get('subtotal', o.vt_total_length))"/>
-            <td colspan="2" class="vt-label vt-bb">Tipo de Material:</td>
-            <td colspan="3" class="vt-c vt-bb" t-out="o.vt_material_type or ''"/>
+            <td colspan="2" class="vt-label vt-bb" t-att-style="o._vt_fs('Tipo de Material:', 14, bold=True)">Tipo de Material:</td>
+            <td colspan="3" class="vt-c vt-bb" t-out="o.vt_material_type or ''" t-att-style="o._vt_fs(o.vt_material_type, 34)"/>
         </tr>
         <tr class="vt-row-tall">
             <td colspan="2" class="vt-label vt-bb">Marca:</td>
-            <td colspan="2" class="vt-c vt-bb" t-out="o.vt_piece_identification or ''"/>
-            <td colspan="2" class="vt-label vt-bb">Acabado superficial:</td>
-            <td colspan="3" class="vt-c vt-bb" t-out="o.vt_surface_finish or ''"/>
+            <td colspan="2" class="vt-c vt-bb" t-out="o.vt_piece_identification or ''" t-att-style="o._vt_fs(o.vt_piece_identification, 23)"/>
+            <td colspan="2" class="vt-label vt-bb" t-att-style="o._vt_fs('Acabado superficial:', 14, bold=True)">Acabado superficial:</td>
+            <td colspan="3" class="vt-c vt-bb" t-out="o.vt_surface_finish or ''" t-att-style="o._vt_fs(o.vt_surface_finish, 34)"/>
         </tr>
         <tr class="vt-row">
             <td colspan="2" class="vt-label">Proceso de Soldadura:</td>
-            <td colspan="2" class="vt-c" t-out="o.vt_welding_process or ''"/>
-            <td colspan="2" class="vt-label">Tipo de junta AWS:</td>
-            <td colspan="3" class="vt-c" t-out="o.vt_joint_type or ''"/>
+            <td colspan="2" class="vt-c" t-out="o.vt_welding_process or ''" t-att-style="o._vt_fs(o.vt_welding_process, 23)"/>
+            <td colspan="2" class="vt-label" t-att-style="o._vt_fs('Tipo de junta AWS:', 14, bold=True)">Tipo de junta AWS:</td>
+            <td colspan="3" class="vt-c" t-out="o.vt_joint_type or ''" t-att-style="o._vt_fs(o.vt_joint_type, 34)"/>
         </tr>
 
         <!-- Información de inspección -->
         <tr class="vt-bar"><td colspan="9">INFORMACIÓN DE INSPECCIÓN</td></tr>
         <tr class="vt-row">
             <td colspan="2" class="vt-label vt-bb">Procedimiento:</td>
-            <td colspan="2" class="vt-c vt-bb" t-out="o.vt_procedure or ''"/>
-            <td colspan="2" class="vt-label vt-bb">Norma de Referencia:</td>
-            <td colspan="3" class="vt-l vt-bb" t-out="o.vt_reference_standard or ''"/>
+            <td colspan="2" class="vt-c vt-bb" t-out="o.vt_procedure or ''" t-att-style="o._vt_fs(o.vt_procedure, 23)"/>
+            <td colspan="2" class="vt-label vt-bb" t-att-style="o._vt_fs('Norma de Referencia:', 14, bold=True)">Norma de Referencia:</td>
+            <td colspan="3" class="vt-l vt-bb" t-out="o.vt_reference_standard or ''" t-att-style="o._vt_fs(o.vt_reference_standard, 34)"/>
         </tr>
         <tr class="vt-row-tall">
             <td colspan="2" class="vt-label vt-bb">Etapa de la Inspección:</td>
             <td colspan="2" class="vt-c vt-bb" t-out="dict(o._fields['vt_inspection_stage'].selection).get(o.vt_inspection_stage, '')"/>
-            <td colspan="2" class="vt-label vt-bb">Criterio de aceptación:</td>
-            <td colspan="3" class="vt-l vt-bb" t-out="o.vt_acceptance_criteria or ''"/>
+            <td colspan="2" class="vt-label vt-bb" t-att-style="o._vt_fs('Criterio de aceptación:', 14, bold=True)">Criterio de aceptación:</td>
+            <td colspan="3" class="vt-l vt-bb" t-out="o.vt_acceptance_criteria or ''" t-att-style="o._vt_fs(o.vt_acceptance_criteria, 34)"/>
         </tr>
         <tr class="vt-row-tall">
             <td colspan="2" class="vt-label">Zona Inspeccionada:</td>
             <td colspan="2" class="vt-c" t-out="str(round((o.vt_inspected_zone or 0.0) * 100)) + '%'"/>
-            <td colspan="2" class="vt-label">Iluminación:</td>
-            <td colspan="3" class="vt-c" t-out="o.vt_lighting or ''"/>
+            <td colspan="2" class="vt-label" t-att-style="o._vt_fs('Iluminación:', 14, bold=True)">Iluminación:</td>
+            <td colspan="3" class="vt-c" t-out="o.vt_lighting or ''" t-att-style="o._vt_fs(o.vt_lighting, 34)"/>
         </tr>
 
         <!-- Equipo de medición -->
         <tr class="vt-bar"><td colspan="9">EQUIPO DE MEDICIÓN UTILIZADO</td></tr>
         <tr class="vt-row">
-            <td colspan="2" class="vt-label">Serie: <t t-out="o.vt_equipment_serial or ''"/></td>
-            <td colspan="4" class="vt-label">Modelo: <t t-out="o.vt_equipment_model or ''"/></td>
+            <td colspan="2" class="vt-label" t-att-style="o._vt_fs('Serie: %s' % (o.vt_equipment_serial or ''), 29, bold=True)">Serie: <t t-out="o.vt_equipment_serial or ''"/></td>
+            <td colspan="4" class="vt-label" t-att-style="o._vt_fs('Modelo: %s' % (o.vt_equipment_model or ''), 37, bold=True)">Modelo: <t t-out="o.vt_equipment_model or ''"/></td>
             <td colspan="3"/>
         </tr>
     </template>
@@ -179,7 +180,7 @@
         <t t-set="issue" t-value="o._vt_fmt_date(o.vt_issue_date)"/>
         <tr class="vt-row">
             <td class="vt-obs-label vt-b">Observaciones:</td>
-            <td colspan="8" class="vt-c vt-bold vt-b" t-out="o.vt_observations or 'SIN OBSERVACIONES'"/>
+            <td colspan="8" class="vt-c vt-bold vt-b" t-out="o.vt_observations or 'SIN OBSERVACIONES'" t-att-style="o._vt_fs(o.vt_observations, 87, lines=2, bold=True)"/>
         </tr>
         <tr class="vt-sign-head">
             <td colspan="2">Realizó</td>
@@ -190,13 +191,13 @@
         </tr>
         <tr class="vt-sign">
             <td>Nombre del Técnico:</td>
-            <td class="vt-sign-line" t-out="o.vt_technician_name or ''"/>
+            <td class="vt-sign-line" t-out="o.vt_technician_name or ''" t-att-style="o._vt_fs(o.vt_technician_name, 16)"/>
             <td/>
             <td>Nombre del Signatario:</td>
-            <td colspan="2" class="vt-sign-line" t-out="o.vt_signatory_name or ''"/>
+            <td colspan="2" class="vt-sign-line" t-out="o.vt_signatory_name or ''" t-att-style="o._vt_fs(o.vt_signatory_name, 14)"/>
             <td/>
             <td>Nombre:</td>
-            <td class="vt-sign-line" t-out="o.vt_customer_sign_name or ''"/>
+            <td class="vt-sign-line" t-out="o.vt_customer_sign_name or ''" t-att-style="o._vt_fs(o.vt_customer_sign_name, 11)"/>
         </tr>
         <tr class="vt-sign" style="height: 36px;">
             <td>Firma del Técnico:</td>
@@ -259,14 +260,14 @@
                             <tr class="vt-res-head">
                                 <td>Junta</td>
                                 <td>Descripción</td>
-                                <td colspan="7" t-out="o.vt_results_title or o.vt_piece_identification or ''"/>
+                                <td colspan="7" t-out="o.vt_results_title or o.vt_piece_identification or ''" t-att-style="o._vt_fs(o.vt_results_title or o.vt_piece_identification, 71, bold=True)"/>
                             </tr>
                             <tr t-foreach="page['lines']" t-as="line" class="vt-res">
                                 <td t-out="line.joint"/>
-                                <td>
+                                <td t-att-style="o._vt_fs(line.description, 16, lines=2, base=9)">
                                     <t t-out="line.description or ''"/>
                                 </td>
-                                <td colspan="2" t-out="line.indication or '-----'"/>
+                                <td colspan="2" t-out="line.indication or '-----'" t-att-style="o._vt_fs(line.indication, 23, base=9)"/>
                                 <td colspan="2" t-out="o._vt_fmt_number(line.dimension)"/>
                                 <td colspan="3" t-out="dict(line._fields['result'].selection).get(line.result, '')"/>
                             </tr>
@@ -322,6 +323,7 @@
     </template>
 
     <template id="report_visual_inspection">
+        <t t-set="full_width" t-value="True"/>
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
                 <t t-call="mx_soldic_visual_inspection.report_visual_inspection_document"/>

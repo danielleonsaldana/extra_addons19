@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import base64
+import json
 import uuid
 
 from markupsafe import Markup
@@ -7,6 +8,22 @@ from markupsafe import Markup
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import file_open
+
+# Ancho útil de la hoja en px del reporte: carta con márgenes de 8 mm a 96 dpi (~670 px)
+# dividido entre el zoom de la hoja (0.82 en el CSS del reporte)
+VT_PAGE_WIDTH_PX = 810.0
+_VT_WIDTHS = {}
+
+
+def _vt_text_width(text, bold=False):
+    """Ancho del texto en 'em' usando las medidas de DejaVu Sans (la letra más ancha con la que
+    puede imprimir el servidor). Si el servidor tiene Arial, el texto simplemente sobra un poco."""
+    if not _VT_WIDTHS:
+        with file_open("mx_soldic_visual_inspection/data/vt_text_widths.json", "r") as f:
+            _VT_WIDTHS.update(json.load(f))
+    table = _VT_WIDTHS["bold" if bold else "regular"]
+    default = table.get("M", 900) * 0.75
+    return sum(table.get(ch, default) for ch in text) / 1000.0
 
 ROWS_PER_PAGE = 16  # mismas filas de resultados que el formato en Excel
 IMAGES_PER_SKETCH_PAGE = 2
@@ -417,6 +434,23 @@ class ProjectTask(models.Model):
         company = self.company_id or self.env.company
         return company.vt_accreditation_logo or self._vt_static_image(
             "mx_soldic_visual_inspection/static/img/logo_accreditation.png")
+
+    def _vt_fs(self, text, pct, lines=1, base=9.5, bold=False, min_size=5.0):
+        """Estilo de una celda: reduce el tamaño de letra para que el texto quepa en el ancho
+        de la celda (pct = % del ancho de la hoja) sin agrandar el renglón."""
+        text = str(text or "")
+        avail = (VT_PAGE_WIDTH_PX * pct / 100.0 - 8) * 0.92  # margen de seguridad
+        size = base
+        if text and avail > 0:
+            widths = [_vt_text_width(part, bold) for part in text.split("\n")]
+            if lines <= 1:
+                need = max(widths)
+                size = min(base, avail / need) if need else base
+            else:
+                need = sum(widths)
+                size = min(base, (avail * lines * 0.85) / need) if need else base
+        size = max(min_size, round(size, 1))
+        return "font-size: %spx; white-space: %s;" % (size, "nowrap" if lines <= 1 else "normal")
 
     def _vt_fmt_date(self, value):
         return value.strftime("%d/%m/%Y") if value else ""
