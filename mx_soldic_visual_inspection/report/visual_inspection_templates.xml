@@ -62,7 +62,8 @@
         <!-- Encabezado -->
         <tr>
             <td colspan="2" rowspan="3" class="vt-b vt-c">
-                <img t-att-src="image_data_uri(o._vt_report_logo())" class="vt-logo"/>
+                <t t-set="vt_logo" t-value="o._vt_report_logo()"/>
+                <img t-if="vt_logo" t-att-src="image_data_uri(vt_logo)" class="vt-logo"/>
             </td>
             <td colspan="5" rowspan="2" class="vt-b vt-title" style="height: 54px;">
                 <t t-out="company.vt_report_title or 'INFORME FINAL DE ENSAYO\nINSPECCIÓN VISUAL'"/>

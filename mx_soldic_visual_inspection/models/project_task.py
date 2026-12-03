@@ -428,7 +428,8 @@ class ProjectTask(models.Model):
 
     def _vt_report_logo(self):
         company = self.company_id or self.env.company
-        return company.vt_logo or self._vt_static_image("mx_soldic_visual_inspection/static/img/logo_company.jpg")
+        # Logo de la empresa (Ajustes > Empresas). Si no tiene, el recuadro queda vacío.
+        return company.logo or False
 
     def _vt_report_accreditation_logo(self):
         company = self.company_id or self.env.company
